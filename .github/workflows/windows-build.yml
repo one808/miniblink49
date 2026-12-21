@@ -19,6 +19,7 @@ jobs:
           $solutionDir = "$env:GITHUB_WORKSPACE\build\"
           $projects = @(
             "build/angle/angle.vcxproj",
+            "build/orig_chrome/orig_chrome.vcxproj",
             "build/libcurl/libcurl.vcxproj",
             "build/zlib/zlib.vcxproj",
             "build/ots/ots.vcxproj",
