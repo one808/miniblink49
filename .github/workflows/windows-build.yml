@@ -33,7 +33,7 @@ jobs:
           )
           foreach ($project in $projects) {
             Write-Host "Building $project"
-            msbuild $project /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:VisualStudioVersion=17.0 "/p:SolutionDir=$solutionDir" /v:minimal
+            msbuild $project /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v142 /p:VisualStudioVersion=17.0 "/p:SolutionDir=$solutionDir" /v:minimal
             if ($LASTEXITCODE -ne 0) {
               throw "Build failed for $project (exit code $LASTEXITCODE)"
             }
@@ -43,7 +43,7 @@ jobs:
         shell: pwsh
         run: |
           $solutionDir = "$env:GITHUB_WORKSPACE\build\"
-          msbuild build/miniblink/miniblink.vcxproj /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:VisualStudioVersion=17.0 "/p:SolutionDir=$solutionDir" /v:minimal
+          msbuild build/miniblink/miniblink.vcxproj /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v142 /p:VisualStudioVersion=17.0 "/p:SolutionDir=$solutionDir" /v:minimal
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
           }
