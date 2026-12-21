@@ -11,6 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: microsoft/setup-msbuild@v2
+
       - name: Build miniblink dependencies
         shell: pwsh
         run: |
