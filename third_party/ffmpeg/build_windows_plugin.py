@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[2]
 FFMPEG_DIR = ROOT / "third_party" / "ffmpeg"
 CONFIG_DIR = FFMPEG_DIR / "chromium" / "config" / "Chrome" / "win" / "x64"
 OUTPUT_DIR = ROOT / "out" / "x64Release" / "plugins" / "ffmpeg"
