@@ -116,6 +116,7 @@ def compile_source(source, compiler, flags, assembler):
             assembler,
             "-f", "win64",
             "-I" + str(CONFIG_DIR) + os.sep,
+            "-I" + str(FFMPEG_DIR) + os.sep,
             "-p", str(CONFIG_DIR / "config.asm"),
             "-I" + str(source.parent) + os.sep,
             "-o", str(output),
