@@ -13,6 +13,22 @@ jobs:
 
       - uses: microsoft/setup-msbuild@v2
 
+      - name: Set up MSVC x64 environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Install NASM
+        shell: pwsh
+        run: |
+          if (-not (Get-Command nasm.exe -ErrorAction SilentlyContinue)) {
+            choco install nasm --yes --no-progress
+            $nasmPath = Join-Path $env:ProgramFiles "NASM"
+            if (Test-Path $nasmPath) {
+              Add-Content -Path $env:GITHUB_PATH -Value $nasmPath
+            }
+          }
+
       - name: Build miniblink dependencies
         shell: pwsh
         run: |
@@ -49,9 +65,15 @@ jobs:
             exit $LASTEXITCODE
           }
 
+      - name: Build FFmpeg x64 plugin
+        shell: pwsh
+        run: python third_party/ffmpeg/chromium/scripts/build_windows_plugin.py
+
       - name: Upload build output
         uses: actions/upload-artifact@v4
         with:
           name: miniblink-release-x64
-          path: out/x64Release/miniblink_4975_x64.dll
+          path: |
+            out/x64Release/miniblink_4975_x64.dll
+            out/x64Release/plugins/ffmpeg/ffmpeg_x64.dll
           if-no-files-found: error
