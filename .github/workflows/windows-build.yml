@@ -14,7 +14,7 @@ jobs:
       - uses: microsoft/setup-msbuild@v2
 
       - name: Build miniblink Release x64
-        run: msbuild build/miniblink.sln /m /t:Build /p:Configuration=Release /p:Platform=x64 /p:VisualStudioVersion=17.0 /v:minimal
+        run: msbuild build/miniblink.sln /m /t:Build /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:VisualStudioVersion=17.0 /v:minimal
 
       - name: Upload build output
         uses: actions/upload-artifact@v4
