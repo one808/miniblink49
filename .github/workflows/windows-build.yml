@@ -11,6 +11,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Build miniblink dependencies
+        shell: pwsh
+        run: |
+          $solutionDir = "$env:GITHUB_WORKSPACE\build\"
+          $projects = @(
+            "build/angle/angle.vcxproj",
+            "build/libcurl/libcurl.vcxproj",
+            "build/zlib/zlib.vcxproj",
+            "build/ots/ots.vcxproj",
+            "build/libxml/libxml.vcxproj",
+            "build/libwebp/libwebp.vcxproj",
+            "build/v8_7_5/v8_7_5_1.vcxproj",
+            "build/skia/skia.vcxproj",
+            "build/libjpeg/libjpeg.vcxproj",
+            "build/libpng/libpng.vcxproj",
+            "build/harfbuzz/harfbuzz.vcxproj",
+            "node/openssl/openssl.vcxproj"
+          )
+          foreach ($project in $projects) {
+            Write-Host "Building $project"
+            msbuild $project /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:VisualStudioVersion=17.0 "/p:SolutionDir=$solutionDir" /v:minimal
+            if ($LASTEXITCODE -ne 0) {
+              throw "Build failed for $project (exit code $LASTEXITCODE)"
+            }
+          }
+
       - name: Build miniblink Release x64
         run: '& "$env:ProgramFiles\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\devenv.com" build/miniblink.sln /Build "Release|x64" /Project miniblink'
 
