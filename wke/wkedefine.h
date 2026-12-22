@@ -1,4 +1,4 @@
-﻿/*
+/*
 *
 * wolar@qq.com
 * http://miniblink.net 文档地址
@@ -934,34 +934,34 @@ public:
 // ---
 
 #define WKE_DECLARE_ITERATOR0(returnVal, name, description) \
-    WKE_EXTERN_C __declspec(dllexport) returnVal WKE_CALL_TYPE name();
+    WKE_EXTERN_C returnVal WKE_CALL_TYPE name();
 
 #define WKE_DECLARE_ITERATOR1(returnVal, name, p1, description) \
-    WKE_EXTERN_C __declspec(dllexport) returnVal WKE_CALL_TYPE name(p1);
+    WKE_EXTERN_C returnVal WKE_CALL_TYPE name(p1);
 
 #define WKE_DECLARE_ITERATOR2(returnVal, name, p1, p2, description) \
-    WKE_EXTERN_C __declspec(dllexport) returnVal WKE_CALL_TYPE name(p1, p2);
+    WKE_EXTERN_C returnVal WKE_CALL_TYPE name(p1, p2);
 
 #define WKE_DECLARE_ITERATOR3(returnVal, name, p1, p2, p3, description) \
-    WKE_EXTERN_C __declspec(dllexport) returnVal WKE_CALL_TYPE name(p1, p2, p3);
+    WKE_EXTERN_C returnVal WKE_CALL_TYPE name(p1, p2, p3);
 
 #define WKE_DECLARE_ITERATOR4(returnVal, name, p1, p2, p3, p4, description) \
-    WKE_EXTERN_C __declspec(dllexport) returnVal WKE_CALL_TYPE name(p1, p2, p3, p4);
+    WKE_EXTERN_C returnVal WKE_CALL_TYPE name(p1, p2, p3, p4);
 
 #define WKE_DECLARE_ITERATOR5(returnVal, name, p1, p2, p3, p4, p5, description) \
-    WKE_EXTERN_C __declspec(dllexport) returnVal WKE_CALL_TYPE name(p1, p2, p3, p4, p5);
+    WKE_EXTERN_C returnVal WKE_CALL_TYPE name(p1, p2, p3, p4, p5);
 
 #define WKE_DECLARE_ITERATOR6(returnVal, name, p1, p2, p3, p4, p5, p6, description) \
-    WKE_EXTERN_C __declspec(dllexport) returnVal WKE_CALL_TYPE name(p1, p2, p3, p4, p5, p6);
+    WKE_EXTERN_C returnVal WKE_CALL_TYPE name(p1, p2, p3, p4, p5, p6);
 
 #define WKE_DECLARE_ITERATOR9(returnVal, name, p1, p2, p3, p4, p5, p6, p7, p8, p9, description) \
-    WKE_EXTERN_C __declspec(dllexport) returnVal WKE_CALL_TYPE name(p1, p2, p3, p4, p5, p6, p7, p8, p9);
+    WKE_EXTERN_C returnVal WKE_CALL_TYPE name(p1, p2, p3, p4, p5, p6, p7, p8, p9);
 
 #define WKE_DECLARE_ITERATOR10(returnVal, name, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, description) \
-    WKE_EXTERN_C __declspec(dllexport) returnVal WKE_CALL_TYPE name(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
+    WKE_EXTERN_C returnVal WKE_CALL_TYPE name(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
 
 #define WKE_DECLARE_ITERATOR11(returnVal, name, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, description) \
-    WKE_EXTERN_C __declspec(dllexport) returnVal WKE_CALL_TYPE name(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+    WKE_EXTERN_C returnVal WKE_CALL_TYPE name(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
 
 // ---
 
@@ -1490,9 +1490,9 @@ public:
 
 #if ENABLE_WKE == 1
 
-WKE_EXTERN_C __declspec(dllexport) void WKE_CALL_TYPE wkeInit();
-WKE_EXTERN_C __declspec(dllexport) void WKE_CALL_TYPE wkeInitialize();
-WKE_EXTERN_C __declspec(dllexport) void WKE_CALL_TYPE wkeInitializeEx(const wkeSettings* settings);
+WKE_EXTERN_C void WKE_CALL_TYPE wkeInit();
+WKE_EXTERN_C void WKE_CALL_TYPE wkeInitialize();
+WKE_EXTERN_C void WKE_CALL_TYPE wkeInitializeEx(const wkeSettings* settings);
 
 WKE_FOR_EACH_DEFINE_FUNCTION(WKE_DECLARE_ITERATOR0, WKE_DECLARE_ITERATOR1, WKE_DECLARE_ITERATOR2, \
     WKE_DECLARE_ITERATOR3, WKE_DECLARE_ITERATOR4, WKE_DECLARE_ITERATOR5, WKE_DECLARE_ITERATOR6, WKE_DECLARE_ITERATOR9, WKE_DECLARE_ITERATOR10, WKE_DECLARE_ITERATOR11)
