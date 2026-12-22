@@ -13,7 +13,7 @@
 #include "base/synchronization/lock_impl.h"
 
 extern "C" {
-__declspec(dllexport) void* GetHandleVerifier();
+void* GetHandleVerifier();
 typedef void* (*GetHandleVerifierFn)();
 }
 
