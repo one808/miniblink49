@@ -56,6 +56,14 @@ jobs:
               throw "Build failed for $project (exit code $LASTEXITCODE)"
             }
           }
+          if ("${{ matrix.platform }}" -eq "Win32") {
+            $project = "build/node/node.vcxproj"
+            Write-Host "Building $project for Win32"
+            msbuild $project /m /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v142 /p:VisualStudioVersion=17.0 "/p:SolutionDir=$solutionDir" /v:minimal
+            if ($LASTEXITCODE -ne 0) {
+              throw "Build failed for $project (exit code $LASTEXITCODE)"
+            }
+          }
 
       - name: Build miniblink DLL
         shell: pwsh
