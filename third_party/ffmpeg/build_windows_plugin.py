@@ -141,9 +141,7 @@ def build():
     compile_config, sources = load_config()
     compiler = find_tool("cl.exe")
     linker = find_tool("link.exe")
-    assembler = shutil.which("yasm.exe") or shutil.which("nasm.exe")
-    if not assembler:
-        raise RuntimeError("Required yasm.exe or nasm.exe was not found on PATH.")
+    assembler = find_tool("yasm.exe")
     flags = compiler_flags(compile_config)
 
     OBJECT_DIR.mkdir(parents=True, exist_ok=True)
