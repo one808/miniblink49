@@ -672,8 +672,10 @@ unsigned int ThreadCall::blinkThread(void* param)
     v8::Isolate* isolate = nullptr;
 
 #if ENABLE_IN_MB_MAIN
+#if !defined(MB_DISABLE_H5VIDEO)
     if (!initBlinkInfo->settings || !(initBlinkInfo->settings->mask & MB_ENABLE_DISABLE_H5VIDEO))
         wkeSetMediaPlayerFactory(nullptr, onMediaPlayerFactory, onIsMediaPlayerSupportsMIMEType);
+#endif
 
 #if ENABLE_NODEJS
     if (initBlinkInfo->settings && (initBlinkInfo->settings->mask & MB_ENABLE_NODEJS)) {

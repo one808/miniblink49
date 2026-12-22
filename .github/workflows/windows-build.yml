@@ -5,28 +5,30 @@ on:
   workflow_dispatch:
 
 jobs:
-  release-x64:
+  build:
     runs-on: windows-2022
     timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: x86
+            platform: Win32
+            msvc_arch: x86
+            dll: out/Release/miniblink_4975_x32.dll
+          - name: x64
+            platform: x64
+            msvc_arch: x64
+            dll: out/x64Release/miniblink_4975_x64.dll
     steps:
       - uses: actions/checkout@v4
 
       - uses: microsoft/setup-msbuild@v2
 
-      - name: Set up MSVC x64 environment
+      - name: Set up MSVC environment
         uses: ilammy/msvc-dev-cmd@v1
         with:
-          arch: x64
-
-      - name: Install Yasm
-        shell: pwsh
-        run: |
-          if (-not (Get-Command yasm.exe -ErrorAction SilentlyContinue)) {
-            choco install yasm --yes --no-progress
-          }
-          if (-not (Get-Command yasm.exe -ErrorAction SilentlyContinue)) {
-            throw "Yasm installation did not add yasm.exe to PATH"
-          }
+          arch: ${{ matrix.msvc_arch }}
 
       - name: Build miniblink dependencies
         shell: pwsh
@@ -48,31 +50,70 @@ jobs:
             "node/openssl/openssl.vcxproj"
           )
           foreach ($project in $projects) {
-            Write-Host "Building $project"
-            msbuild $project /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v142 /p:VisualStudioVersion=17.0 "/p:SolutionDir=$solutionDir" /v:minimal
+            Write-Host "Building $project for ${{ matrix.platform }}"
+            msbuild $project /m /p:Configuration=Release /p:Platform=${{ matrix.platform }} /p:PlatformToolset=v142 /p:VisualStudioVersion=17.0 "/p:SolutionDir=$solutionDir" /v:minimal
             if ($LASTEXITCODE -ne 0) {
               throw "Build failed for $project (exit code $LASTEXITCODE)"
             }
           }
 
-      - name: Build miniblink Release x64
+      - name: Build miniblink DLL
         shell: pwsh
         run: |
           $solutionDir = "$env:GITHUB_WORKSPACE\build\"
-          msbuild build/miniblink/miniblink.vcxproj /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v142 /p:VisualStudioVersion=17.0 "/p:SolutionDir=$solutionDir" /v:minimal
+          msbuild build/miniblink/miniblink.vcxproj /m /p:Configuration=Release /p:Platform=${{ matrix.platform }} /p:PlatformToolset=v142 /p:VisualStudioVersion=17.0 /p:MB_EXTRA_DEFINES=MB_DISABLE_H5VIDEO "/p:SolutionDir=$solutionDir" /v:minimal
           if ($LASTEXITCODE -ne 0) {
             exit $LASTEXITCODE
           }
+          $dllPath = Join-Path $env:GITHUB_WORKSPACE "${{ matrix.dll }}"
+          if (-not (Test-Path $dllPath)) {
+            throw "Expected build output was not created: $dllPath"
+          }
+          $packageDir = Join-Path $env:GITHUB_WORKSPACE "package\${{ matrix.name }}"
+          New-Item -ItemType Directory -Force -Path $packageDir | Out-Null
+          Copy-Item $dllPath $packageDir
 
-      - name: Build FFmpeg x64 plugin
-        shell: pwsh
-        run: python third_party/ffmpeg/build_windows_plugin.py
-
-      - name: Upload build output
+      - name: Upload architecture DLL
         uses: actions/upload-artifact@v4
         with:
-          name: miniblink-release-x64
-          path: |
-            out/x64Release/miniblink_4975_x64.dll
-            out/x64Release/plugins/ffmpeg/ffmpeg_x64.dll
+          name: miniblink-arch-${{ matrix.name }}
+          path: package/${{ matrix.name }}/*
+          if-no-files-found: error
+
+  package:
+    runs-on: windows-2022
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download architecture DLLs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: miniblink-arch-*
+          path: artifacts
+
+      - name: Assemble package
+        shell: pwsh
+        run: |
+          $packageDir = Join-Path $env:GITHUB_WORKSPACE "package"
+          New-Item -ItemType Directory -Force -Path "$packageDir\x86", "$packageDir\x64", "$packageDir\include" | Out-Null
+          Copy-Item "artifacts\miniblink-arch-x86\*" "$packageDir\x86"
+          Copy-Item "artifacts\miniblink-arch-x64\*" "$packageDir\x64"
+          Copy-Item "mbvip\core\mb.h" "$packageDir\include\mb.h"
+          Copy-Item "wke\wke.h", "wke\wkedefine.h" "$packageDir\include"
+          @(
+            "miniblink 4975 Windows Release package"
+            ""
+            "x86 DLL: x86\miniblink_4975_x32.dll"
+            "x64 DLL: x64\miniblink_4975_x64.dll"
+            "API headers: include\mb.h, include\wke.h, include\wkedefine.h"
+            "HTML media playback is disabled in these builds; no FFmpeg plugin is included."
+          ) | Set-Content -Encoding Ascii "$packageDir\README.txt"
+          Compress-Archive -Path "$packageDir\*" -DestinationPath "$env:GITHUB_WORKSPACE\miniblink-4975-win.zip" -Force
+
+      - name: Upload combined package
+        uses: actions/upload-artifact@v4
+        with:
+          name: miniblink-4975-win
+          path: miniblink-4975-win.zip
           if-no-files-found: error
