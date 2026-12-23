@@ -49,7 +49,8 @@ bash ./configure \
     --disable-programs --disable-doc --disable-debug \
     --disable-avdevice --disable-avfilter --disable-postproc --disable-avresample \
     --disable-encoders --disable-hwaccels \
-    --extra-cflags="-DFF_API_CONVERGENCE_DURATION=0" \    > "$BUILD/configure.log" 2>&1 || { tail -40 "$BUILD/configure.log"; exit 1; }
+    --extra-cflags="-DFF_API_CONVERGENCE_DURATION=0" \
+    > "$BUILD/configure.log" 2>&1 || { tail -40 "$BUILD/configure.log"; exit 1; }
 
 echo "== building static libraries =="
 make -j"$(nproc)" > "$BUILD/make.log" 2>&1 || { tail -60 "$BUILD/make.log"; exit 1; }
