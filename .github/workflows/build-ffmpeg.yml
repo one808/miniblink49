@@ -1,0 +1,41 @@
+name: Build FFmpeg
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ffmpeg/**'
+      - '.github/workflows/build-ffmpeg.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: x64
+            packages: gcc-mingw-w64-x86-64
+          - name: x86
+            packages: gcc-mingw-w64-i686
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cross toolchain
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q make ${{ matrix.packages }}
+
+      - name: Build FFmpeg DLL
+        run: |
+          chmod +x ffmpeg/build-ffmpeg.sh
+          ./ffmpeg/build-ffmpeg.sh ${{ matrix.name }} "$GITHUB_WORKSPACE/dist/${{ matrix.name }}"
+
+      - name: Upload FFmpeg DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: ffmpeg-${{ matrix.name }}
+          path: dist/${{ matrix.name }}/*
+          if-no-files-found: error
