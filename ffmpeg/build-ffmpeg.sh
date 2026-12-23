@@ -44,7 +44,6 @@ bash ./configure \
     --disable-programs --disable-doc --disable-debug \
     --disable-avdevice --disable-avfilter --disable-postproc --disable-avresample \
     --disable-encoders --disable-hwaccels \
-    --enable-runtime-cpuid \
     > "$BUILD/configure.log" 2>&1 || { tail -40 "$BUILD/configure.log"; exit 1; }
 
 echo "== building static libraries =="
