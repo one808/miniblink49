@@ -80,6 +80,20 @@ jobs:
           path: package/${{ matrix.name }}/*
           if-no-files-found: error
 
+      - name: Upload PDBs (for symbolication)
+        shell: pwsh
+        run: |
+          $root = $env:GITHUB_WORKSPACE
+          Get-ChildItem -Path (Join-Path $root "out") -Recurse -Filter *.pdb -ErrorAction SilentlyContinue |
+            ForEach-Object { Write-Host ("PDB: " + $_.FullName + "  " + [math]::Round($_.Length/1MB,1) + " MB") }
+
+      - name: Upload PDBs
+        uses: actions/upload-artifact@v4
+        with:
+          name: miniblink-pdb-${{ matrix.name }}
+          path: out/**/*.pdb
+          if-no-files-found: warn
+
   package:
     runs-on: windows-2022
     needs: build
