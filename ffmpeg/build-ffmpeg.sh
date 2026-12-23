@@ -103,7 +103,6 @@ rc "applying mingw compatibility patches"
 python3 "$ROOT/ffmpeg/mingw-compat.py" "$SRC"
 
 rc "configuring ffmpeg for $FF_ARCH ($TRIPLE)"
-bash ./configure \
     --cross-prefix="${TRIPLE}-" \
     --target-os=mingw32 \
     --arch="$FF_ARCH" \
