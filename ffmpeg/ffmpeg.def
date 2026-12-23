@@ -1,0 +1,83 @@
+; Export whitelist for the miniblink FFmpeg DLL.
+;
+; This list is the exact set of symbols referenced by miniblink's import
+; libraries (3rdlib/ffmpeg.dll.lib for x86, 3rdlib/ffmpeg_x64.dll.lib for x64).
+; Everything else stays internal to the DLL.
+;
+; Extracted from the import libraries with:
+;   dumpbin /LINKERMEMBER:1 3rdlib/ffmpeg.dll.lib
+; and normalised by stripping the "__imp_" prefix and one leading underscore.
+
+LIBRARY ffmpeg
+
+EXPORTS
+    av_bitstream_filter_close
+    av_bitstream_filter_filter
+    av_bitstream_filter_init
+    av_buffer_create
+    av_buffer_get_opaque
+    av_dict_free
+    av_dict_get
+    av_dict_set
+    av_frame_alloc
+    av_frame_free
+    av_frame_get_best_effort_timestamp
+    av_frame_unref
+    av_free
+    av_get_bytes_per_sample
+    av_get_cpu_flags
+    av_get_default_channel_layout
+    av_image_check_size
+    av_image_fill_linesizes
+    av_index_search_timestamp
+    av_init_packet
+    av_lockmgr_register
+    av_log_default_callback
+    av_log_format_line
+    av_log_set_callback
+    av_log_set_level
+    av_malloc
+    av_max_alloc
+    av_new_packet
+    av_opt_get_int
+    av_packet_copy_props
+    av_packet_get_side_data
+    av_packet_split_side_data
+    av_packet_unref
+    av_rdft_calc
+    av_rdft_end
+    av_rdft_init
+    av_read_frame
+    av_register_all
+    av_register_bitstream_filter
+    av_rescale_q
+    av_samples_get_buffer_size
+    av_seek_frame
+    av_strerror
+    avcodec_align_dimensions
+    avcodec_alloc_context3
+    avcodec_close
+    avcodec_decode_audio4
+    avcodec_decode_video2
+    avcodec_descriptor_get
+    avcodec_descriptor_next
+    avcodec_fill_audio_frame
+    avcodec_find_decoder
+    avcodec_flush_buffers
+    avcodec_free_context
+    avcodec_get_name
+    avcodec_open2
+    avformat_alloc_context
+    avformat_close_input
+    avformat_find_stream_info
+    avformat_free_context
+    avformat_open_input
+    avio_alloc_context
+    avio_close
+    swr_alloc_set_opts
+    swr_convert
+    swr_free
+    swr_init
+    sws_freeContext
+    sws_getContext
+    sws_scale
