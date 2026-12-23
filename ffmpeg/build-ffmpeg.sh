@@ -31,6 +31,11 @@ echo "== applying mingw compatibility patches =="
 python3 "$ROOT/ffmpeg/mingw-compat.py" "$SRC"
 
 echo "== configuring ffmpeg for $FF_ARCH ($TRIPLE) =="
+# Keep the default (full) set of decoders / demuxers / parsers so the container
+# paths Chromium's media pipeline expects are all present and their internal
+# dependencies intact. Trimming with --disable-everything breaks matroska and
+# other multi-track containers at runtime. Only strip encoders / hwaccels, which
+# a media *playback* DLL does not need.
 bash ./configure \
     --cross-prefix="${TRIPLE}-" \
     --target-os=mingw32 \
@@ -38,12 +43,8 @@ bash ./configure \
     --disable-shared --enable-static \
     --disable-programs --disable-doc --disable-debug \
     --disable-avdevice --disable-avfilter --disable-postproc --disable-avresample \
-    --disable-everything \
-    --enable-decoder=h264,h263,hevc,av1,aac,aac_latm,mp3,mp2,mpeg4,vp8,vp9,vorbis,opus,flac,pcm_s16le,pcm_s16be,pcm_u8,pcm_f32le,pcm_s24le,gsm,adpcm_ima_qt,alac,silk \
-    --enable-demuxer=mov,matroska,webm,flv,mp3,wav,ogg,oga,ogv,avi,mpegts,aac,flac,m4v,aiff,asf \
-    --enable-parser=h264,h263,aac,mpegaudio,vorbis,opus,vp8,vp9,av1,mpegvideo,hevc,gsm \
-    --enable-bsf=h264_mp4toannexb,aac_adtstoasc,h264_metadata,hevc_mp4toannexb,vp9_superframe,dump_extradata \
-    --enable-protocol=file,pipe,crypto,data \
+    --disable-encoders --disable-hwaccels \
+    --enable-runtime-cpuid \
     > "$BUILD/configure.log" 2>&1 || { tail -40 "$BUILD/configure.log"; exit 1; }
 
 echo "== building static libraries =="
