@@ -52,11 +52,13 @@ bash ./configure \
     --disable-programs --disable-doc --disable-debug \
     --disable-avdevice --disable-avfilter --disable-postproc --disable-avresample \
     --disable-everything \
-    --enable-decoder=h264,aac,aac_latm,mp3,mp2,vorbis,opus,vp8,vp9,flac,pcm_s16le,pcm_s16be,pcm_u8,pcm_f32le,pcm_s24le \
-    --enable-demuxer=mov,matroska,flv,mp3,wav,ogg,avi,mpegts,aac,flac,m4v \
-    --enable-parser=h264,aac,mpegaudio,vorbis,opus,vp8,vp9 \
-    --enable-bsf=h264_mp4toannexb,aac_adtstoasc \
-    --enable-protocol=file,pipe \
+    --enable-decoder=h264,h263,h263_v4l2m4,hevc,av1,aac,aac_latm,mp3,mp2,mpeg4,vp8,vp9,vorbis,opus,flac,pcm_s16le,pcm_s16be,pcm_u8,pcm_f32le,pcm_s24le,pcm_f64le,gsm,adpcm_ima_qt,alac,silk \
+    --enable-demuxer=mov,matroska,webm,flv,mp3,wav,ogg,oga,ogv,avi,mpegts,aac,flac,m4v,aiff,asf,wmv \
+    --enable-parser=h264,h263,aac,mpegaudio,vorbis,opus,vp8,vp9,av1,mp3,mpegvideo,hevc,gsm \
+    --enable-bsf=h264_mp4toannexb,aac_adtstoasc,h264_metadata,hevc_mp4toannexb,vp9_superframe,dump_extradata,noise \
+    --enable-protocol=file,pipe,crypto,data \
+    --enable-ffplay=0 \
+    --enable-avx2=0 \
     > "$BUILD/configure.log" 2>&1 || { tail -40 "$BUILD/configure.log"; exit 1; }
 
 rc "building static libraries"
