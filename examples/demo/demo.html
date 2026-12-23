@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>miniblink49 demo</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; padding: 40px;
+         background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: #fff; }
+  h1 { margin: 0 0 8px; font-size: 32px; }
+  .sub { opacity: .75; margin-bottom: 28px; }
+  .card { background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.18);
+          border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+  .row { display: flex; justify-content: space-between; padding: 6px 0;
+         border-bottom: 1px solid rgba(255,255,255,.08); font-size: 15px; }
+  .row:last-child { border-bottom: 0; }
+  .k { opacity: .65; }
+  .v { font-weight: 600; }
+  #tick { color: #7CFC98; }
+</style>
+</head>
+<body>
+  <h1>miniblink49 内核渲染正常</h1>
+  <div class="sub">如果你看到这个页面，说明 Blink 渲染、CSS 布局、JS 执行三条链路都通了。</div>
+
+  <div class="card">
+    <div class="row"><span class="k">User Agent</span><span class="v" id="ua">-</span></div>
+    <div class="row"><span class="k">JS 引擎</span><span class="v" id="eng">-</span></div>
+    <div class="row"><span class="k">窗口尺寸</span><span class="v" id="size">-</span></div>
+    <div class="row"><span class="k">计时器</span><span class="v" id="tick">0</span></div>
+  </div>
+
+<script>
+  document.getElementById('ua').textContent = navigator.userAgent;
+  document.getElementById('eng').textContent = 'V8 ' + (window.navigator.v8 ? navigator.v8 : 'ok');
+  document.getElementById('size').textContent = window.innerWidth + ' x ' + window.innerHeight;
+
+  var n = 0;
+  setInterval(function () {
+    document.getElementById('tick').textContent = ++n;
+    if (n === 3) document.title = 'miniblink49 demo (js ok)';
+  }, 400);
+</script>
+</body>
+</html>
