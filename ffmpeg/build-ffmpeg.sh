@@ -84,7 +84,7 @@ while read -r name; do
     name="${name%%;*}"
     name="$(echo "$name" | tr -d '[:space:]')"
     [ -z "$name" ] && continue
-    if ! grep -qx "\[ *[0-9]*\] $name" "$BUILD/objdump.txt"; then
+    if ! grep -qE "\[[[:space:]]*[0-9]+\][[:space:]]+${name}\$" "$BUILD/objdump.txt"; then
         echo "  MISSING: $name"
         MISSING=$((MISSING + 1))
     fi
@@ -92,7 +92,7 @@ done < <(sed 's/;.*//' "$DEF")
 
 if [ "$MISSING" -ne 0 ]; then
     echo "== $MISSING required symbol(s) missing from $DLL_NAME ==" >&2
-    grep -A200 'Ordinal/Name Pointer' "$BUILD/objdump.txt" | head -40 >&2
+    grep -A5 'Ordinal/Name Pointer' "$BUILD/objdump.txt" | head -10 >&2
     exit 1
 fi
 
