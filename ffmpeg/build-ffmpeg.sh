@@ -56,9 +56,7 @@ bash ./configure \
     --enable-demuxer=mov,matroska,webm,flv,mp3,wav,ogg,oga,ogv,avi,mpegts,aac,flac,m4v,aiff,asf,wmv \
     --enable-parser=h264,h263,aac,mpegaudio,vorbis,opus,vp8,vp9,av1,mp3,mpegvideo,hevc,gsm \
     --enable-bsf=h264_mp4toannexb,aac_adtstoasc,h264_metadata,hevc_mp4toannexb,vp9_superframe,dump_extradata,noise \
-    --enable-protocol=file,pipe,crypto,data \
-    --enable-ffplay=0 \
-    --enable-avx2=0 \
+    --enable-protocol=file,pipe,crypto,data \    --enable-avx2=0 \
     > "$BUILD/configure.log" 2>&1 || { tail -40 "$BUILD/configure.log"; exit 1; }
 
 rc "building static libraries"
