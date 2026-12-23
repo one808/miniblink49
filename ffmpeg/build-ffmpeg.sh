@@ -37,9 +37,13 @@ mkdir -p "$BUILD" "$OUT"
 chmod +x "$SRC/configure" 2>/dev/null || true
 find "$SRC" -maxdepth 2 -name '*.sh' -exec chmod +x {} + 2>/dev/null || true
 
-rc "configuring ffmpeg for $FF_ARCH ($TRIPLE)"
 cd "$SRC"
 make distclean >/dev/null 2>&1 || true
+
+rc "applying mingw compatibility patches"
+python3 "$ROOT/ffmpeg/mingw-compat.py" "$SRC"
+
+rc "configuring ffmpeg for $FF_ARCH ($TRIPLE)"
 bash ./configure \
     --cross-prefix="${TRIPLE}-" \
     --target-os=mingw32 \
