@@ -36,6 +36,11 @@ echo "== configuring ffmpeg for $FF_ARCH ($TRIPLE) =="
 # dependencies intact. Trimming with --disable-everything breaks matroska and
 # other multi-track containers at runtime. Only strip encoders / hwaccels, which
 # a media *playback* DLL does not need.
+# The extra-cflags keep the AVPacket/AVPacketList layout of this DLL in sync
+# with what the miniblink media pipeline assumes at compile time (orig_chrome/media/
+# ffmpeg/ffmpeg_common.h forces FF_API_CONVERGENCE_DURATION to 0). Without this,
+# FFmpegDemuxer::OnFindStreamInfoDone walks the internal packet_buffer list with
+# wrong offsets and crashes on files that buffer packets during probing.
 bash ./configure \
     --cross-prefix="${TRIPLE}-" \
     --target-os=mingw32 \
@@ -44,7 +49,7 @@ bash ./configure \
     --disable-programs --disable-doc --disable-debug \
     --disable-avdevice --disable-avfilter --disable-postproc --disable-avresample \
     --disable-encoders --disable-hwaccels \
-    > "$BUILD/configure.log" 2>&1 || { tail -40 "$BUILD/configure.log"; exit 1; }
+    --extra-cflags="-DFF_API_CONVERGENCE_DURATION=0" \    > "$BUILD/configure.log" 2>&1 || { tail -40 "$BUILD/configure.log"; exit 1; }
 
 echo "== building static libraries =="
 make -j"$(nproc)" > "$BUILD/make.log" 2>&1 || { tail -60 "$BUILD/make.log"; exit 1; }
