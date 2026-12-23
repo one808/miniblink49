@@ -1058,16 +1058,23 @@ void FFmpegDemuxer::OnFindStreamInfoDone(const PipelineStatusCB& status_cb,
     const AVFormatInternal* internal = format_context->internal;
     if (internal && internal->packet_buffer && format_context->start_time != static_cast<int64>(AV_NOPTS_VALUE)) {
         struct AVPacketList* packet_buffer = internal->packet_buffer;
-        while (packet_buffer != internal->packet_buffer_end) {
+        size_t visited = 0;
+        // Bounded walk with a per-node range check: this start-time estimate is
+        // only an optimization, so a bad node is skipped instead of crashing.
+        while (packet_buffer != internal->packet_buffer_end && visited < 4096) {
             DCHECK_LT(static_cast<size_t>(packet_buffer->pkt.stream_index),
                 start_time_estimates.size());
-            const AVStream* stream = format_context->streams[packet_buffer->pkt.stream_index];
-            if (packet_buffer->pkt.pts != static_cast<int64>(AV_NOPTS_VALUE)) {
-                const base::TimeDelta packet_pts = ConvertFromTimeBase(stream->time_base, packet_buffer->pkt.pts);
-                if (packet_pts < start_time_estimates[stream->index])
-                    start_time_estimates[stream->index] = packet_pts;
+            const int stream_index = packet_buffer->pkt.stream_index;
+            if (stream_index >= 0 && stream_index < format_context->nb_streams) {
+                const AVStream* stream = format_context->streams[stream_index];
+                if (packet_buffer->pkt.pts != static_cast<int64>(AV_NOPTS_VALUE)) {
+                    const base::TimeDelta packet_pts = ConvertFromTimeBase(stream->time_base, packet_buffer->pkt.pts);
+                    if (packet_pts < start_time_estimates[stream->index])
+                        start_time_estimates[stream->index] = packet_pts;
+                }
             }
             packet_buffer = packet_buffer->next;
+            ++visited;
         }
     }
 
