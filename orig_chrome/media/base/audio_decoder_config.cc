@@ -115,6 +115,8 @@ std::string AudioDecoderConfig::GetHumanReadableCodecName() const
         return "opus";
     case kCodecALAC:
         return "alac";
+    case kCodecMP2:
+        return "mp2";
     }
     NOTREACHED();
     return "";
