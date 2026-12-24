@@ -100,7 +100,7 @@ static AudioCodec CodecIDToAudioCodec(AVCodecID codec_id)
     case AV_CODEC_ID_MP2:
         return kCodecMP2;
     default:
-        DVLOG(1) << "Unknown audio CodecID: " << codec_id;
+        LOG(INFO) << "Audio codec not mapped (will be dropped), CodecID=" << codec_id;
     }
     return kUnknownAudioCodec;
 }
@@ -176,7 +176,7 @@ static VideoCodec CodecIDToVideoCodec(AVCodecID codec_id)
     case AV_CODEC_ID_VP9:
         return kCodecVP9;
     default:
-        DVLOG(1) << "Unknown video CodecID: " << codec_id;
+        LOG(INFO) << "Video codec not mapped (will be dropped), CodecID=" << codec_id;
     }
     return kUnknownVideoCodec;
 }
