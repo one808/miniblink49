@@ -97,6 +97,8 @@ static AudioCodec CodecIDToAudioCodec(AVCodecID codec_id)
         return kCodecOpus;
     case AV_CODEC_ID_ALAC:
         return kCodecALAC;
+    case AV_CODEC_ID_MP2:
+        return kCodecMP2;
     default:
         DVLOG(1) << "Unknown audio CodecID: " << codec_id;
     }
@@ -147,6 +149,8 @@ static AVCodecID AudioCodecToCodecID(AudioCodec audio_codec,
         return AV_CODEC_ID_PCM_MULAW;
     case kCodecOpus:
         return AV_CODEC_ID_OPUS;
+    case kCodecMP2:
+        return AV_CODEC_ID_MP2;
     default:
         DVLOG(1) << "Unknown AudioCodec: " << audio_codec;
     }
